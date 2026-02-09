@@ -1,0 +1,20 @@
+services:
+  liferay:
+    image: liferay/portal:latest
+    ports:
+      - "8080:8080"
+      - "11311:11311"
+    depends_on:
+      - elasticsearch
+    volumes:
+      - ./deploy:/opt/liferay/deploy
+      - ./configs:/opt/liferay/osgi/configs
+  elasticsearch:
+    build:
+      context: .
+      dockerfile: Dockerfile.elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"

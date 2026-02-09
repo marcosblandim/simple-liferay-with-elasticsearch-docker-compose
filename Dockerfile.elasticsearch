@@ -1,0 +1,6 @@
+FROM docker.elastic.co/elasticsearch/elasticsearch:7.17.22
+
+RUN elasticsearch-plugin install analysis-icu --batch \
+ && elasticsearch-plugin install analysis-smartcn --batch \
+ && elasticsearch-plugin install analysis-stempel --batch \
+ && elasticsearch-plugin install analysis-kuromoji --batch
